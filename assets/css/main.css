@@ -4161,20 +4161,3 @@ ol {
 .products .product-note a:hover {
   color: #000000;
 }
-
-/* Stand-in for a product with no logo yet: a glyph sized like the app icons. */
-.products .product-icon-glyph {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto;
-  border-radius: 16px;
-  background-color: #EFEDFE;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.products .product-icon-glyph i {
-  font-size: 34px;
-  color: #473BF0;
-}

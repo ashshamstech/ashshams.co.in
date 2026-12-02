@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Weighbridge Software">
+  <rect width="64" height="64" rx="14" fill="#1e4070"/>
+  <rect x="11" y="12" width="42" height="20" rx="4" fill="#0f1f36"/>
+  <rect x="16" y="17" width="8" height="10" rx="1.5" fill="none" stroke="#38e05a" stroke-width="2.6"/>
+  <rect x="28" y="17" width="8" height="10" rx="1.5" fill="none" stroke="#38e05a" stroke-width="2.6"/>
+  <rect x="40" y="17" width="8" height="10" rx="1.5" fill="none" stroke="#38e05a" stroke-width="2.6"/>
+  <rect x="30.5" y="32" width="3" height="8" fill="#ffffff"/>
+  <rect x="7" y="40" width="50" height="6" rx="2" fill="#ffffff"/>
+  <rect x="13" y="46" width="6" height="6" fill="#bcd0ea"/>
+  <rect x="45" y="46" width="6" height="6" fill="#bcd0ea"/>
+  <rect x="7" y="52" width="50" height="2.5" rx="1" fill="#bcd0ea"/>
+</svg>

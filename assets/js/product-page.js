@@ -1,5 +1,5 @@
 /**
- * ShareBook page.
+ * Product pages (ShareBook, Weighbridge).
  *
  * Two small things the shared main.js does not cover: clicking a screenshot
  * opens it full size, and the footer year stays current.
@@ -12,7 +12,7 @@
         year.textContent = new Date().getFullYear();
     }
 
-    var box = document.getElementById('sb-lightbox');
+    var box = document.getElementById('pp-lightbox');
     if (!box) {
         return;
     }
@@ -32,7 +32,7 @@
         full.src = '';
     }
 
-    document.querySelectorAll('.sb-shot img').forEach(function (img) {
+    document.querySelectorAll('.pp-shot img').forEach(function (img) {
         img.addEventListener('click', function () {
             open(img.currentSrc || img.src, img.alt);
         });
