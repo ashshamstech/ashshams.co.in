@@ -1,0 +1,399 @@
+/*
+  ShareBook product page.
+
+  Layout ideas come from the standalone ShareBook page; the colours, type and
+  card treatment are the ones already used across ashshams.co.in, so the page
+  reads as part of the site rather than a separate product's microsite.
+
+  Palette borrowed from main.css: #473BF0 accent, #F4F7FA panels,
+  #333 dark sections, #888 body copy, 1px dashed #333 card borders.
+*/
+
+/* ===== shared bits ===== */
+.sb-section {
+  padding: 90px 0;
+}
+
+.sb-section.sb-alt {
+  background-color: #F4F7FA;
+}
+
+.sb-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #473BF0;
+}
+
+.sb-card {
+  height: 100%;
+  background-color: #fff;
+  border: 1px dashed #333;
+  border-radius: 10px;
+  padding: 30px 26px;
+  -webkit-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.sb-card:hover {
+  -webkit-box-shadow: 0 32px 54px 0 rgba(22, 28, 45, 0.16);
+  box-shadow: 0 32px 54px 0 rgba(22, 28, 45, 0.16);
+  -webkit-transform: translate3d(0, -5px, 0);
+  transform: translate3d(0, -5px, 0);
+}
+
+.sb-card h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.sb-card p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  line-height: 24px;
+  margin: 0;
+}
+
+.sb-card .sb-ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #EFEDFE;
+  color: #473BF0;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.sb-row-gap {
+  row-gap: 30px;
+}
+
+/* ===== hero ===== */
+.sb-hero {
+  padding: 80px 0;
+  background-color: #F4F7FA;
+}
+
+.sb-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background-color: #EFEDFE;
+  color: #473BF0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sb-hero h1 {
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #000000;
+  margin: 20px 0 18px;
+}
+
+.sb-hero h1 em {
+  font-style: normal;
+  color: #473BF0;
+}
+
+.sb-hero .sb-lead {
+  font-size: 16px;
+  font-weight: 500;
+  color: #888;
+  line-height: 28px;
+  margin-bottom: 30px;
+}
+
+.sb-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sb-cta .btn {
+  display: inline-block;
+  text-transform: capitalize;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 15px 30px;
+  background-color: #473BF0;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  -webkit-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.sb-cta .btn:hover {
+  background-color: #000000;
+  color: #fff;
+  -webkit-box-shadow: 0 1rem 3rem rgba(35, 38, 45, 0.15) !important;
+  box-shadow: 0 1rem 3rem rgba(35, 38, 45, 0.15) !important;
+  -webkit-transform: translate3d(0, -5px, 0);
+  transform: translate3d(0, -5px, 0);
+}
+
+.sb-cta .btn-outline {
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid #333;
+}
+
+.sb-cta .btn-outline:hover {
+  background-color: #000000;
+  color: #fff;
+}
+
+.sb-trust {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: flex;
+  /* Tight row gap so a wrapped tick does not float far from the others. */
+  gap: 2px 26px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+}
+
+.sb-video {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px dashed #333;
+  background-color: #000;
+  aspect-ratio: 16 / 9;
+}
+
+.sb-video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ===== tick lists ===== */
+.sb-ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sb-ticks li {
+  position: relative;
+  padding: 7px 0 7px 32px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.sb-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #473BF0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+
+/* ===== alternating feature rows ===== */
+.sb-feature {
+  margin-bottom: 80px;
+}
+
+.sb-feature:last-child {
+  margin-bottom: 0;
+}
+
+.sb-feature h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #000000;
+  margin: 10px 0 14px;
+}
+
+.sb-feature > div > p {
+  font-size: 15px;
+  font-weight: 500;
+  color: #888;
+  line-height: 26px;
+  margin-bottom: 16px;
+}
+
+.sb-shot {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px dashed #333;
+  background-color: #fff;
+  cursor: zoom-in;
+}
+
+.sb-shot img {
+  width: 100%;
+  display: block;
+}
+
+/* ===== broker chips ===== */
+.sb-chips {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.sb-chip {
+  padding: 10px 20px;
+  border-radius: 24px;
+  background-color: #fff;
+  border: 1px solid #E7E9EE;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.sb-chip small {
+  font-weight: 500;
+  color: #888;
+}
+
+/* ===== numbered steps ===== */
+.sb-step .sb-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #473BF0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* ===== FAQ ===== */
+.sb-faq {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.sb-faq details {
+  background-color: #fff;
+  border: 1px solid #E7E9EE;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 0 22px;
+}
+
+.sb-faq summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding: 18px 34px 18px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.sb-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sb-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 13px;
+  font-size: 24px;
+  font-weight: 400;
+  color: #473BF0;
+}
+
+.sb-faq details[open] summary::after {
+  content: "\2013";
+}
+
+.sb-faq details p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #888;
+  line-height: 26px;
+}
+
+/* ===== closing note ===== */
+.sb-disclaimer {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  line-height: 22px;
+  margin: 0;
+}
+
+/* ===== screenshot lightbox ===== */
+.sb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  padding: 24px;
+  background-color: rgba(5, 12, 25, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.sb-lightbox.is-open {
+  display: flex;
+}
+
+.sb-lightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  border-radius: 10px;
+}
+
+/* ===== responsive ===== */
+@media (max-width: 991px) {
+  .sb-hero h1 {
+    font-size: 34px;
+  }
+
+  .sb-feature {
+    margin-bottom: 55px;
+  }
+
+  /* Keep the screenshot above its text on every row when stacked, so the
+     reversed rows do not read out of order. */
+  .sb-feature .sb-shot-col {
+    order: -1;
+    margin-bottom: 26px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sb-section,
+  .sb-hero {
+    padding: 60px 0;
+  }
+
+  .sb-hero h1 {
+    font-size: 28px;
+  }
+
+  .sb-card {
+    padding: 26px 22px;
+  }
+}

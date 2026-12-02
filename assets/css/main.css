@@ -3964,3 +3964,191 @@ ol {
     padding: 25px 20px;
   }
 }
+
+/*======================================
+    Products
+========================================*/
+.products {
+  background-color: #F4F7FA;
+}
+
+/* Vertical breathing room once the cards wrap onto more than one line. */
+.products .single-head .row {
+  row-gap: 30px;
+}
+
+.products .single-product {
+  height: 100%;
+  padding: 35px 28px;
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px dashed #333;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.products .single-product:hover {
+  -webkit-box-shadow: 0 32px 54px 0 rgba(22, 28, 45, 0.16);
+  box-shadow: 0 32px 54px 0 rgba(22, 28, 45, 0.16);
+  -webkit-transform: translate3d(0, -5px, 0);
+  transform: translate3d(0, -5px, 0);
+}
+
+.products .product-icon img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: block;
+}
+
+.products .product-tag {
+  margin-top: 22px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #473BF0;
+  background-color: #EFEDFE;
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+.products .single-product h3 {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.products .single-product p {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  line-height: 24px;
+}
+
+.products .product-link {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #473BF0;
+}
+
+.products .product-link i {
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.products .product-link:hover {
+  color: #000000;
+}
+
+@media (max-width: 767px) {
+  .products .single-product {
+    padding: 30px 22px;
+  }
+}
+
+/*======================================
+    Clients
+========================================*/
+.clients .single-client {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  background-color: #F4F7FA;
+  border: 1px dashed #333;
+  border-radius: 10px;
+  padding: 36px 40px;
+  -webkit-transition: all 0.4s ease-in-out;
+  transition: all 0.4s ease-in-out;
+}
+
+.clients .single-client:hover {
+  background-color: #fff;
+  -webkit-box-shadow: 0 32px 54px 0 rgba(22, 28, 45, 0.16);
+  box-shadow: 0 32px 54px 0 rgba(22, 28, 45, 0.16);
+  -webkit-transform: translate3d(0, -5px, 0);
+  transform: translate3d(0, -5px, 0);
+}
+
+.clients .client-logo {
+  flex: 0 0 auto;
+  width: 200px;
+}
+
+.clients .client-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.clients .client-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.clients .client-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+}
+
+.clients .client-content p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  line-height: 24px;
+  margin: 12px 0 16px;
+}
+
+.clients .client-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #473BF0;
+}
+
+.clients .client-link i {
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.clients .client-link:hover {
+  color: #000000;
+}
+
+@media (max-width: 767px) {
+  .clients .single-client {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 24px;
+  }
+
+  .clients .client-logo {
+    width: 170px;
+  }
+}
+
+/* A quiet aside on a product card, e.g. another platform the app also runs on. */
+.products .product-note {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.products .product-note i {
+  color: #473BF0;
+  margin-right: 5px;
+  vertical-align: middle;
+}
