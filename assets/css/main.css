@@ -4152,3 +4152,12 @@ ol {
   margin-right: 5px;
   vertical-align: middle;
 }
+
+/* A product note that links somewhere, e.g. the web build of an app. */
+.products .product-note a {
+  color: #473BF0;
+}
+
+.products .product-note a:hover {
+  color: #000000;
+}
