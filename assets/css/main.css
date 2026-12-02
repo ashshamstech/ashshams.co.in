@@ -4138,3 +4138,17 @@ ol {
     width: 170px;
   }
 }
+
+/* A quiet aside on a product card, e.g. another platform the app also runs on. */
+.products .product-note {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.products .product-note i {
+  color: #473BF0;
+  margin-right: 5px;
+  vertical-align: middle;
+}
