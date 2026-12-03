@@ -519,3 +519,116 @@
     font-size: 40px;
   }
 }
+
+/* ===== Terms / disclaimer page ===== */
+.pp-terms-meta {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  margin: 0 0 30px;
+}
+
+.pp-terms-toc {
+  background-color: #F4F7FA;
+  border: 1px dashed #333;
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin-bottom: 50px;
+}
+
+/* main.css resets list markers site-wide, so number these back to match the
+   numbered section headings they point at. */
+.pp-terms-toc ol {
+  margin: 0;
+  padding-left: 22px;
+  columns: 2;
+  column-gap: 40px;
+  list-style-type: decimal;
+}
+
+.pp-terms-toc li::marker {
+  color: #888;
+  font-weight: 600;
+}
+
+.pp-terms-toc li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  break-inside: avoid;
+}
+
+.pp-terms-toc a {
+  color: #333;
+}
+
+.pp-terms-toc a:hover {
+  color: #473BF0;
+}
+
+.pp-terms-section {
+  margin-bottom: 36px;
+  scroll-margin-top: 110px;
+}
+
+.pp-terms-section:last-child {
+  margin-bottom: 0;
+}
+
+.pp-terms-section h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 14px;
+}
+
+.pp-terms-section p {
+  font-size: 15px;
+  font-weight: 500;
+  color: #888;
+  line-height: 27px;
+  margin-bottom: 14px;
+}
+
+.pp-terms-section p:last-child {
+  margin-bottom: 0;
+}
+
+.pp-terms-section strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.pp-terms-section a {
+  color: #473BF0;
+}
+
+.pp-terms-section a:hover {
+  color: #000000;
+}
+
+/* Line above a trial button: agreeing to the terms by downloading. */
+.pp-terms-consent {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  margin: 18px 0 0;
+}
+
+.pp-terms-consent a {
+  color: #473BF0;
+}
+
+.pp-terms-consent a:hover {
+  color: #000000;
+}
+
+@media (max-width: 767px) {
+  .pp-terms-toc {
+    padding: 22px;
+  }
+
+  .pp-terms-toc ol {
+    columns: 1;
+  }
+}

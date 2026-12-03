@@ -4161,3 +4161,21 @@ ol {
 .products .product-note a:hover {
   color: #000000;
 }
+
+/* One line under the products grid: the terms that cover all of them. */
+.products .products-terms {
+  margin: 45px 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+}
+
+.products .products-terms a {
+  color: #473BF0;
+  font-weight: 600;
+}
+
+.products .products-terms a:hover {
+  color: #000000;
+}
