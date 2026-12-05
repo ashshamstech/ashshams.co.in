@@ -632,3 +632,59 @@
     columns: 1;
   }
 }
+
+/* A small comparison table inside a terms or privacy section. */
+.pp-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 540px;
+}
+
+.pp-table th,
+.pp-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px;
+  border-bottom: 1px solid #E7E9EE;
+}
+
+.pp-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #473BF0;
+  background-color: #F4F7FA;
+  border-bottom: 1px solid #333;
+}
+
+.pp-table tbody th {
+  font-weight: 600;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.pp-table tbody td {
+  font-weight: 500;
+  color: #888;
+}
+
+.pp-table tbody tr:last-child th,
+.pp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Inline code, e.g. a cookie name. */
+.pp-terms-section code {
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #F4F7FA;
+  color: #333;
+}
