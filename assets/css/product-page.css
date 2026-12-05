@@ -688,3 +688,11 @@
   background-color: #F4F7FA;
   color: #333;
 }
+
+/* Small print under a download button: platform, size, what is inside. */
+.pp-dl-meta {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+}

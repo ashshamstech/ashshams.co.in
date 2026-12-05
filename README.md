@@ -6,14 +6,35 @@ contact form.
 ## Layout
 
 ```
-index.html          Home page, including the contact form
+index.html          Home page: services, products, clients, contact form
 about-us.html       About page
+sharebook.html      ShareBook product page
+weighbridge.html    Weighbridge Software product page
 privacy.html        Privacy policy
-tnc.html            Terms & conditions
-assets/             CSS, JS, fonts and images
+tnc.html            Disclaimer & terms of use (covers every product)
+SHAREBOOK.zip       ShareBook trial download
+TAQWEEM.zip         Taqweem for Windows download
+assets/             CSS, JS, fonts, images and the ShareBook demo video
 php/contact.php     Contact form handler
 php/config.php      Contact form settings
 ```
+
+### Trial downloads
+
+`SHAREBOOK.zip` and `TAQWEEM.zip` sit at the web root and are linked
+directly: the two "Download free trial" buttons on `sharebook.html`, and
+"Download for Windows" on the Taqweem card on the home page. Each link
+carries the `download` attribute and the file size is printed beside it.
+
+Replacing a build is a matter of overwriting the zip with the same name;
+no HTML changes are needed unless the size shown should change. If you
+add a download for another product, keep the same pattern so the size
+and what the zip contains stay visible before anyone clicks.
+
+Note that every version committed stays in the repository's history, so
+pushing a new 12 MB build each time grows the clone for good. If that
+becomes a nuisance, GitHub Releases or plain hosting-side uploads keep
+the binaries out of git.
 
 ## Deploying
 
