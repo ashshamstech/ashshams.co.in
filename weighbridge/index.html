@@ -17,17 +17,27 @@
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://ashshams.co.in/weighbridge/" />
 
-    <!-- Web Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
+    <!-- Web Font. Fetched without blocking first paint: a render-blocking
+         stylesheet on fonts.googleapis.com holds up painting of the entire
+         page while it is slow or unreachable, which showed up as a blank
+         white screen. The media switch applies the sheet once it arrives,
+         and display=swap means text is readable in the fallback meanwhile.
+         The noscript copy covers scripting being turned off. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    </noscript>
 
     <!-- ========================= CSS here ========================= -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="../assets/css/LineIcons.2.0.css" />
     <link rel="stylesheet" href="../assets/css/animate.css" />
-    <link rel="stylesheet" href="../assets/css/main.css?v=20261206a" />
-    <link rel="stylesheet" href="../assets/css/product-page.css?v=20261206a" />
+    <link rel="stylesheet" href="../assets/css/main.css?v=20261210a" />
+    <link rel="stylesheet" href="../assets/css/product-page.css?v=20261210a" />
 
 </head>
 
@@ -445,8 +455,8 @@
     <script src="../assets/js/bootstrap.min.js"></script>
     <script src="../assets/js/count-up.min.js"></script>
     <script src="../assets/js/wow.min.js"></script>
-    <script src="../assets/js/main.js?v=20261206a"></script>
-    <script src="../assets/js/product-page.js?v=20261206a"></script>
+    <script src="../assets/js/main.js?v=20261210a"></script>
+    <script src="../assets/js/product-page.js?v=20261210a"></script>
 </body>
 
 </html>

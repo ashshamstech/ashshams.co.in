@@ -33,7 +33,6 @@ Index Of css
 /*======================================
     Normalize CSS
 ========================================*/
-@import url("https://fonts.googleapis.com/css2?family=Spartan:wght@100;200;300;400;500;600;700;800;900&display=swap");
 
 html {
   scroll-behavior: smooth;
@@ -1310,6 +1309,22 @@ ol {
   height: 100%;
   background-color: #fff;
   overflow: hidden;
+  /* Nothing in the preloader is interactive, so it must never swallow a
+     click. Without this, a fail-safe that only fades the overlay out would
+     leave an invisible sheet on top of the page catching every click. */
+  pointer-events: none;
+  /* Fail-safe: if main.js never runs - blocked, failed to load, JS error -
+     this uncovers the page anyway instead of leaving a permanent white
+     screen. In the normal case the script has already hidden it long
+     before these five seconds are up. */
+  animation: preloader-failsafe 0.3s linear 5s forwards;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 .preloader-inner {

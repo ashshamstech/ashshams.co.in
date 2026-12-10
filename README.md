@@ -109,6 +109,38 @@ pushing a new 12 MB build each time grows the clone for good. If that
 becomes a nuisance, GitHub Releases or plain hosting-side uploads keep
 the binaries out of git.
 
+## Why the pages render the way they do
+
+Two things here exist to stop a slow or unreachable third party turning the
+site into a blank white screen. Both are easy to undo by accident, so:
+
+**The preloader must never be the only thing standing between a visitor and
+the page.** `.preloader` is an opaque, full-screen overlay at
+`z-index: 999999999`. The template hid it only on `window.load`, which waits
+for *every* subresource - fonts, images, iframes - so one slow request left
+the whole page blank for as long as that request took, with no partial
+render. It is now hidden on whichever comes first: `load`, a watchdog two
+seconds after the DOM is ready, or a pure-CSS animation at five seconds that
+covers `main.js` not running at all. The overlay also carries
+`pointer-events: none`, because a faded-out overlay that still catches
+clicks is its own bug.
+
+**Web fonts must not be able to block rendering.** `main.css` used to start
+with an `@import` of Google Fonts' Spartan - a font the site never uses. An
+`@import` is the worst case: it is render-blocking, it is fetched only after
+the parent stylesheet has been parsed rather than in parallel, and until it
+resolves *the whole of `main.css` does not apply*. With
+`fonts.googleapis.com` slow or blocked, that alone blanked every page. It is
+gone. The remaining Poppins link is fetched with
+`media="print" onload="this.media='all'"` so it can never block first paint,
+with a `<noscript>` copy behind it, and asks for only the five weights the
+CSS actually uses (400, 500, 600, 700, 800) rather than all 18 weight and
+italic combinations - 15 `@font-face` declarations instead of 72 across the
+two families.
+
+If you add a font weight to the CSS, add it to that URL on every page, or it
+will silently fall back to the nearest one.
+
 ## Deploying
 
 Upload the whole directory to the web root. Everything except `php/` is
