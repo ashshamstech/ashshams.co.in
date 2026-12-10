@@ -8,23 +8,55 @@ contact form.
 ```
 index.html          Home page: services, products, clients, contact form
 about-us.html       About page
-sharebook.html      ShareBook product page
 weighbridge.html    Weighbridge Software product page
-privacy.html        Privacy policy
+privacy.html        Privacy policy (covers the site and every product)
 tnc.html            Disclaimer & terms of use (covers every product)
-SHAREBOOK.zip       ShareBook trial download
 TAQWEEM.zip         Taqweem for Windows download
-assets/             CSS, JS, fonts, images and the ShareBook demo video
+sharebook.html      Redirect stub -> sharebook/ (keeps the old URL working)
+sharebook/          Everything ShareBook (see below)
+assets/             CSS, JS, fonts and images shared by the whole site
 php/contact.php     Contact form handler
 php/config.php      Contact form settings
 ```
 
+### The sharebook/ directory
+
+Everything ShareBook lives under `sharebook/`, because
+`https://ashshams.co.in/sharebook/` is the one address used by the
+program itself, by the Microsoft Store listing and by this site.
+
+```
+sharebook/index.html      Product page (served at /sharebook/)
+sharebook/privacy.html    ShareBook privacy policy  <- the Store checks this URL
+sharebook/terms.html      ShareBook disclaimer & terms
+sharebook/SHAREBOOK.zip   Trial download
+sharebook/assets/         Screenshots, logo, favicon, poster, demo video
+```
+
+`sharebook/privacy.html` and `sharebook/terms.html` are **generated**, not
+hand-written. Their text comes from the program's own `sharebook/legal.py`,
+so the same wording appears in the program and on the web. To change them,
+edit that text in the program and re-run
+
+```
+py -3.12 tools\make_web_legal.py <path to this sharebook directory>
+```
+
+then commit the two files it rewrites. Do not edit them here: the next run
+would overwrite your changes. The generator emits CRLF line endings; they
+are stored with LF in this repository, which changes nothing a browser or
+the Store sees.
+
+The site-wide `privacy.html` and `tnc.html` still cover ShareBook in
+general terms and link across to these two as the governing documents.
+
 ### Trial downloads
 
-`SHAREBOOK.zip` and `TAQWEEM.zip` sit at the web root and are linked
-directly: the two "Download free trial" buttons on `sharebook.html`, and
-"Download for Windows" on the Taqweem card on the home page. Each link
-carries the `download` attribute and the file size is printed beside it.
+`TAQWEEM.zip` sits at the web root and `SHAREBOOK.zip` inside
+`sharebook/`; both are linked directly, by the two "Download free trial"
+buttons on the ShareBook page and by "Download for Windows" on the Taqweem
+card on the home page. Each link carries the `download` attribute and the
+file size is printed beside it.
 
 Replacing a build is a matter of overwriting the zip with the same name;
 no HTML changes are needed unless the size shown should change. If you
