@@ -4179,3 +4179,18 @@ ol {
 .products .products-terms a:hover {
   color: #000000;
 }
+
+/* The PROJECTS badge was positioned over the about-section image. That image
+   is commented out, so its column collapses to zero height and the badge,
+   anchored to the column's bottom, rides up over the text above it - which
+   stacked columns on a phone make obvious. Put it back in normal flow. */
+.about-us .about-right .project {
+  position: static;
+  margin-top: 10px;
+}
+
+@media (max-width: 991px) {
+  .about-us .about-right {
+    margin-top: 10px;
+  }
+}
