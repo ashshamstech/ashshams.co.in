@@ -4,15 +4,36 @@ Author: GrayGrids
 */
 
 (function () {
-    //===== Prealoder
+    //===== Preloader
+    // The preloader is an opaque full-screen overlay, so nothing on the page
+    // is visible until it goes away. Hiding it only on window.load meant that
+    // one slow resource - a web font, an image, a third-party iframe - kept
+    // the entire page blank for as long as that resource took, with no
+    // partial render. Hide it on whichever comes first: the load event, or a
+    // watchdog once the DOM is ready. See also the CSS fail-safe in main.css,
+    // which covers this script failing to load at all.
 
-    window.onload = function () {
-        window.setTimeout(fadeout, 500);
-    }
+    var preloaderHidden = false;
 
     function fadeout() {
-        document.querySelector('.preloader').style.opacity = '0';
-        document.querySelector('.preloader').style.display = 'none';
+        if (preloaderHidden) return;
+        preloaderHidden = true;
+        var el = document.querySelector('.preloader');
+        if (!el) return;
+        el.style.opacity = '0';
+        el.style.display = 'none';
+    }
+
+    window.addEventListener('load', function () {
+        window.setTimeout(fadeout, 500);
+    });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+            window.setTimeout(fadeout, 2000);
+        });
+    } else {
+        window.setTimeout(fadeout, 2000);
     }
 
     /*=====================================

@@ -8,16 +8,23 @@ contact form.
 ```
 index.html          Home page: services, products, clients, contact form
 about-us.html       About page
-weighbridge.html    Weighbridge Software product page
 privacy.html        Privacy policy (covers the site and every product)
 tnc.html            Disclaimer & terms of use (covers every product)
-TAQWEEM.zip         Taqweem for Windows download
-sharebook.html      Redirect stub -> sharebook/ (keeps the old URL working)
-sharebook/          Everything ShareBook (see below)
+sharebook.html      Redirect stub -> sharebook/   (keeps the old URL working)
+weighbridge.html    Redirect stub -> weighbridge/ (keeps the old URL working)
+sharebook/          Everything ShareBook   (see below)
+weighbridge/        Everything Weighbridge (see below)
+taqweem/            Taqweem's Windows download (see below)
 assets/             CSS, JS, fonts and images shared by the whole site
 php/contact.php     Contact form handler
 php/config.php      Contact form settings
 ```
+
+Each product owns a directory, so that one address covers the product
+page, its downloads and any legal documents it needs. The pages keep the
+site's own theme and reach the shared CSS, JS and images through `../assets/`.
+Product grid icons stay in `assets/images/products/` with the rest of the
+home page's icon set.
 
 ### The sharebook/ directory
 
@@ -50,12 +57,46 @@ the Store sees.
 The site-wide `privacy.html` and `tnc.html` still cover ShareBook in
 general terms and link across to these two as the governing documents.
 
+### The weighbridge/ directory
+
+```
+weighbridge/index.html    Product page (served at /weighbridge/)
+```
+
+That is the whole of it. The indicator readout in the hero is live markup
+styled by the `.wb-` rules in `assets/css/product-page.css`, not a
+screenshot, so the page needs no images of its own. Weighbridge has no
+download yet; its buttons lead to the contact form. Its legal links point
+at the site-wide `privacy.html` and `tnc.html`, which carry a Weighbridge
+section each.
+
+### The taqweem/ directory
+
+```
+taqweem/TAQWEEM.zip       Taqweem for Windows download
+```
+
+**Do not put an `index.html` in `taqweem/`.** The Taqweem web app already
+lives at `https://ashshams.co.in/taqweem/` on the server and is *not* kept
+in this repository. It is a PWA made up of `index.html`, `manifest.json`,
+`sw.js`, `icon.svg`, `icon-192.png` and `apple-touch-icon.png`. Adding a
+page here would overwrite the running app on the next deploy.
+
+For the same reason, deploy by uploading or overwriting files, never by
+mirroring this repository onto the web root with deletion enabled: a
+mirror would remove the web app, and the shared host may hold other files
+this repository does not know about.
+
+Taqweem therefore has no product page of its own; the web app is the
+page, and the home page's Taqweem card links to it, to Google Play and to
+the Windows zip.
+
 ### Trial downloads
 
-`TAQWEEM.zip` sits at the web root and `SHAREBOOK.zip` inside
-`sharebook/`; both are linked directly, by the two "Download free trial"
-buttons on the ShareBook page and by "Download for Windows" on the Taqweem
-card on the home page. Each link carries the `download` attribute and the
+`SHAREBOOK.zip` sits in `sharebook/` and `TAQWEEM.zip` in `taqweem/`;
+both are linked directly, by the two "Download free trial" buttons on the
+ShareBook page and by "Download for Windows" on the Taqweem card on the
+home page. Each link carries the `download` attribute and the
 file size is printed beside it.
 
 Replacing a build is a matter of overwriting the zip with the same name;
@@ -67,6 +108,38 @@ Note that every version committed stays in the repository's history, so
 pushing a new 12 MB build each time grows the clone for good. If that
 becomes a nuisance, GitHub Releases or plain hosting-side uploads keep
 the binaries out of git.
+
+## Why the pages render the way they do
+
+Two things here exist to stop a slow or unreachable third party turning the
+site into a blank white screen. Both are easy to undo by accident, so:
+
+**The preloader must never be the only thing standing between a visitor and
+the page.** `.preloader` is an opaque, full-screen overlay at
+`z-index: 999999999`. The template hid it only on `window.load`, which waits
+for *every* subresource - fonts, images, iframes - so one slow request left
+the whole page blank for as long as that request took, with no partial
+render. It is now hidden on whichever comes first: `load`, a watchdog two
+seconds after the DOM is ready, or a pure-CSS animation at five seconds that
+covers `main.js` not running at all. The overlay also carries
+`pointer-events: none`, because a faded-out overlay that still catches
+clicks is its own bug.
+
+**Web fonts must not be able to block rendering.** `main.css` used to start
+with an `@import` of Google Fonts' Spartan - a font the site never uses. An
+`@import` is the worst case: it is render-blocking, it is fetched only after
+the parent stylesheet has been parsed rather than in parallel, and until it
+resolves *the whole of `main.css` does not apply*. With
+`fonts.googleapis.com` slow or blocked, that alone blanked every page. It is
+gone. The remaining Poppins link is fetched with
+`media="print" onload="this.media='all'"` so it can never block first paint,
+with a `<noscript>` copy behind it, and asks for only the five weights the
+CSS actually uses (400, 500, 600, 700, 800) rather than all 18 weight and
+italic combinations - 15 `@font-face` declarations instead of 72 across the
+two families.
+
+If you add a font weight to the CSS, add it to that URL on every page, or it
+will silently fall back to the nearest one.
 
 ## Deploying
 
