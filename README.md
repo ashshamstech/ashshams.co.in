@@ -40,6 +40,17 @@ sharebook/SHAREBOOK.zip   Trial download
 sharebook/assets/         Screenshots, logo, favicon, poster, demo video
 ```
 
+ShareBook is also published on the Microsoft Store, at product ID
+`9PF7PNCC49M3`. The listing is linked from three places: both buttons on
+the ShareBook page (hero and the closing banner) and the ShareBook card on
+the home page. The link is deliberately the bare
+`https://apps.microsoft.com/detail/9PF7PNCC49M3`, with no `hl`, `gl` or
+`ocid` query string: Microsoft adds the visitor's own language and country,
+and `ocid=pdpshare` is the tracking tag the Store's Share button appends,
+which would make ordinary website traffic show up in the Store's reports as
+shared links. If the listing is ever re-published under a new product ID,
+those three links are the ones to change.
+
 `sharebook/privacy.html` and `sharebook/terms.html` are **generated**, not
 hand-written. Their text comes from the program's own `sharebook/legal.py`,
 so the same wording appears in the program and on the web. To change them,
