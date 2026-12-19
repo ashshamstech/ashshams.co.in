@@ -696,3 +696,45 @@
   font-weight: 500;
   color: #888;
 }
+
+/* Published licence prices under the hero buttons. One row per tier: the
+   figure leads in the accent colour so the numbers line up in a column and
+   can be compared at a glance, with what the tier covers beside it. The
+   note underneath stays quiet so it does not compete with the call to
+   action above. */
+.pp-price {
+  margin: 20px 0 0;
+}
+
+.pp-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  /* Enough to keep two tiers apart once the label wraps under the figure on
+     a narrow screen, where 2px ran them together. */
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.pp-price-row strong {
+  /* Fixed column so a second figure sits directly under the first. */
+  min-width: 118px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #473BF0;
+}
+
+.pp-price-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+}
+
+.pp-price-note a {
+  color: #473BF0;
+  text-decoration: underline;
+}

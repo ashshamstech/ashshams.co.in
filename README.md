@@ -40,6 +40,17 @@ sharebook/SHAREBOOK.zip   Trial download
 sharebook/assets/         Screenshots, logo, favicon, poster, demo video
 ```
 
+ShareBook is also published on the Microsoft Store, at product ID
+`9PF7PNCC49M3`. The listing is linked from three places: both buttons on
+the ShareBook page (hero and the closing banner) and the ShareBook card on
+the home page. The link is deliberately the bare
+`https://apps.microsoft.com/detail/9PF7PNCC49M3`, with no `hl`, `gl` or
+`ocid` query string: Microsoft adds the visitor's own language and country,
+and `ocid=pdpshare` is the tracking tag the Store's Share button appends,
+which would make ordinary website traffic show up in the Store's reports as
+shared links. If the listing is ever re-published under a new product ID,
+those three links are the ones to change.
+
 `sharebook/privacy.html` and `sharebook/terms.html` are **generated**, not
 hand-written. Their text comes from the program's own `sharebook/legal.py`,
 so the same wording appears in the program and on the web. To change them,
@@ -90,6 +101,37 @@ this repository does not know about.
 Taqweem therefore has no product page of its own; the web app is the
 page, and the home page's Taqweem card links to it, to Google Play and to
 the Windows zip.
+
+### Published prices
+
+Both product pages carry their prices in a `.pp-price` block in the hero,
+styled in `assets/css/product-page.css`. One row per tier, the figure first
+so the numbers line up in a column:
+
+```
+ShareBook      Rs 25,000   full licence, one user on one computer
+Weighbridge    Rs 25,000   one user on one computer, no LAN
+               Rs 50,000   with LAN, several computers on the same data
+```
+
+There is one such block per page and nowhere else, so changing a price
+means editing `sharebook/index.html` and `weighbridge/index.html` only.
+
+These are the direct, single-buyer prices. Businesses, multiple users, more
+than one site and bulk licensing all go through the contact form, which the
+note under each price links to; the Weighbridge closing banner offers the
+same help choosing between the two tiers.
+
+No GST is shown, by decision - the figure on the page is the figure. If that
+changes, say so in the note under the price rather than in the figure
+itself. The scope wording matches `sharebook/terms.html`, which says an
+activation key is issued for one computer or one licensed USB drive; keep
+the two in step.
+
+The Microsoft Store lists ShareBook as a free download, which is correct:
+the download and the trial are free and the fee is for activation. Anyone
+comparing the two should not find a contradiction, but it is worth
+remembering when either is reworded.
 
 ### Trial downloads
 

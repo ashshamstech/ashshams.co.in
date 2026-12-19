@@ -3803,11 +3803,31 @@ ol {
 .free-version-banner .button {
   z-index: 5;
   margin-top: 40px;
+  /* Centres one button exactly as before, and lets a second wrap onto its
+     own line on a phone instead of overflowing the banner. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
 }
 
 .free-version-banner .button .btn {
   background-color: #fff;
   color: #000000;
+}
+
+/* The secondary action on the dark banner. The white button is the primary
+   one, so this sits beside it as an outline rather than a second white slab. */
+.free-version-banner .button .btn-outline-light {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.free-version-banner .button .btn-outline-light:hover {
+  background-color: #fff;
+  color: #000000;
+  border-color: #fff;
 }
 /*======================================
     Contact Form
