@@ -102,6 +102,27 @@ Taqweem therefore has no product page of its own; the web app is the
 page, and the home page's Taqweem card links to it, to Google Play and to
 the Windows zip.
 
+### Published prices
+
+ShareBook and Weighbridge both show a licence price of &#8377;25,000 in the
+hero of their own page, in a `.pp-price` block styled in
+`assets/css/product-page.css`. There is one such block per page and nowhere
+else, so changing a price means editing `sharebook/index.html` and
+`weighbridge/index.html` only.
+
+The wording deliberately says no more than it can stand behind: it gives the
+figure and says the program can be tried free before activation. It does not
+state whether GST is included, whether the licence is perpetual, or how many
+computers it covers. If any of those should be on the page, add them to the
+line under the figure - but keep it consistent with
+`sharebook/terms.html`, which says an activation key is issued for one
+computer or one licensed USB drive.
+
+The Microsoft Store lists ShareBook as a free download, which is correct:
+the download and the trial are free and the fee is for activation. Anyone
+comparing the two should not find a contradiction, but it is worth
+remembering when either is reworded.
+
 ### Trial downloads
 
 `SHAREBOOK.zip` sits in `sharebook/` and `TAQWEEM.zip` in `taqweem/`;

@@ -3816,15 +3816,15 @@ ol {
   color: #000000;
 }
 
-/* A second action on the dark banner. The white button is the primary one,
-   so this sits beside it as an outline rather than a second white slab. */
-.free-version-banner .button .btn-store {
+/* The secondary action on the dark banner. The white button is the primary
+   one, so this sits beside it as an outline rather than a second white slab. */
+.free-version-banner .button .btn-outline-light {
   background-color: transparent;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-.free-version-banner .button .btn-store:hover {
+.free-version-banner .button .btn-outline-light:hover {
   background-color: #fff;
   color: #000000;
   border-color: #fff;
