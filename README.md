@@ -104,19 +104,29 @@ the Windows zip.
 
 ### Published prices
 
-ShareBook and Weighbridge both show a licence price of &#8377;25,000 in the
-hero of their own page, in a `.pp-price` block styled in
-`assets/css/product-page.css`. There is one such block per page and nowhere
-else, so changing a price means editing `sharebook/index.html` and
-`weighbridge/index.html` only.
+Both product pages carry their prices in a `.pp-price` block in the hero,
+styled in `assets/css/product-page.css`. One row per tier, the figure first
+so the numbers line up in a column:
 
-The wording deliberately says no more than it can stand behind: it gives the
-figure and says the program can be tried free before activation. It does not
-state whether GST is included, whether the licence is perpetual, or how many
-computers it covers. If any of those should be on the page, add them to the
-line under the figure - but keep it consistent with
-`sharebook/terms.html`, which says an activation key is issued for one
-computer or one licensed USB drive.
+```
+ShareBook      Rs 25,000   full licence, one user on one computer
+Weighbridge    Rs 25,000   one user on one computer, no LAN
+               Rs 50,000   with LAN, several computers on the same data
+```
+
+There is one such block per page and nowhere else, so changing a price
+means editing `sharebook/index.html` and `weighbridge/index.html` only.
+
+These are the direct, single-buyer prices. Businesses, multiple users, more
+than one site and bulk licensing all go through the contact form, which the
+note under each price links to; the Weighbridge closing banner offers the
+same help choosing between the two tiers.
+
+No GST is shown, by decision - the figure on the page is the figure. If that
+changes, say so in the note under the price rather than in the figure
+itself. The scope wording matches `sharebook/terms.html`, which says an
+activation key is issued for one computer or one licensed USB drive; keep
+the two in step.
 
 The Microsoft Store lists ShareBook as a free download, which is correct:
 the download and the trial are free and the fee is for activation. Anyone
